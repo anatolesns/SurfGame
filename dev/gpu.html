@@ -1,0 +1,11 @@
+<!doctype html>
+<canvas id="c" width="200" height="100"></canvas>
+<p id="p"></p>
+<script>
+  const gl = document.getElementById('c').getContext('webgl2');
+  const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+  document.getElementById('p').textContent = info
+    ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL)
+    : 'no webgl2';
+  window.__ready = true;
+</script>

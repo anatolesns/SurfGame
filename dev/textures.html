@@ -1,0 +1,39 @@
+<!doctype html>
+<title>Water textures</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+  }
+</style>
+<script type="module">
+  import { WebGLRenderer } from 'three';
+  import { createFullscreenPass } from '/src/core/fullscreen.ts';
+  import { createWaterTextures } from '/src/wave/waterTextures.ts';
+  const renderer = new WebGLRenderer();
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.append(renderer.domElement);
+  const { ripples, foam } = createWaterTextures(renderer);
+  createFullscreenPass(
+    `uniform sampler2D uRipples, uFoam;
+    void main() {
+      vec2 g = vUv * vec2(4.0, 2.0);
+      vec2 c = floor(g);
+      vec2 uv = fract(g);
+      vec4 f = texture(uFoam, uv);
+      vec4 r = texture(uRipples, uv);
+      vec3 col;
+      if (c.y > 0.5) col = vec3(c.x < 0.5 ? f.r : c.x < 1.5 ? f.g : c.x < 2.5 ? f.b : f.a);
+      else if (c.x < 0.5) col = vec3(r.xy * 0.25 + 0.5, 1.0);
+      else if (c.x < 1.5) col = vec3(r.z * 0.8);
+      else {
+        float amount = c.x < 2.5 ? uv.x : 0.45;
+        float v = c.x < 2.5 ? f.r : f.g;
+        col = mix(vec3(0.02, 0.25, 0.3), vec3(1.0), smoothstep(1.0 - amount - 0.12, 1.0 - amount + 0.12, v));
+      }
+      outColor = vec4(col, 1.0);
+    }`,
+    { uRipples: { value: ripples }, uFoam: { value: foam } },
+  ).render(renderer, null);
+  window.__ready = true;
+</script>

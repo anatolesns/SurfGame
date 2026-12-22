@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Houle</title>
+    <meta
+      name="description"
+      property="og:description"
+      content="Un jeu de surf en 3D dans le navigateur : une vague creuse sans fin, des tubes et des sauts, de l'aube à la nuit."
+    />
+    <meta property="og:title" content="Houle" />
+    <meta property="og:image" content="https://anatolesns.github.io/houle/apercu.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="claude:search"
+      content="Houle, un jeu de surf en 3D dans le navigateur. On rame, on se lève, on enchaîne virages, tubes et sauts sur une vague creuse le long d'une île tropicale, de l'aube à la nuit. Clavier, manette ou écran tactile."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04222d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5c42'/%3E%3Cpath d='M3 25C5 11 15 5 24 9c-6-1-9 3-7 7 2 4 8 4 12 1v8z' fill='%23fff4e2'/%3E%3C/svg%3E"
+    />
+    <style>
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        background: #04222d;
+        color: #fff4e2;
+        font:
+          600 17px/1.4 system-ui,
+          sans-serif;
+        transition:
+          opacity 0.9s ease,
+          visibility 0s 0.9s;
+      }
+      #loader.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #loader span {
+        width: 220px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgb(255 244 226 / 18%);
+        overflow: hidden;
+      }
+      #loader i {
+        display: block;
+        height: 100%;
+        background: #ff5c42;
+        transform: scaleX(0.04);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      #loader em {
+        display: none;
+        max-width: 340px;
+        text-align: center;
+        font-style: normal;
+      }
+      #loader.failed em {
+        display: block;
+      }
+      #loader.failed p,
+      #loader.failed span {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas class="scene"></canvas>
+    <div id="loader" role="status">
+      <p>La houle se lève</p>
+      <span><i></i></span>
+      <em
+        >Ce navigateur n’affiche pas la 3D (WebGL 2). Essayez avec une version récente de Chrome,
+        Edge, Firefox ou Safari.</em
+      >
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

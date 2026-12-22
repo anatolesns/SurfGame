@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="UTF-8" />
+<title>Wave profile</title>
+<style>
+  body {
+    margin: 0;
+    background: #0c1a24;
+    color: #cde;
+    font: 13px sans-serif;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<canvas id="c" width="1400" height="1000"></canvas>
+<script type="module">
+  import { buildProfileTable, PHASE, PROFILE, sampleProfile } from '/src/wave/profile.ts';
+  const t0 = performance.now();
+  const table = buildProfileTable();
+  console.log('table ms', Math.round(performance.now() - t0));
+  const g = document.getElementById('c').getContext('2d');
+  const out = new Float32Array(4);
+  const names = Object.keys(PHASE);
+  const shown = [];
+  for (let p = 0; p <= 12; p += 1) shown.push(p);
+  shown.push(3.5, 4.5, 5.5, 6.5, 7.5, 8.5);
+  shown.sort((a, b) => a - b);
+  const cols = 4;
+  const w = 350;
+  const h = 200;
+  shown.forEach((phase, i) => {
+    const ox = (i % cols) * w + 215;
+    const oy = Math.floor(i / cols) * h + 160;
+    const s = 82;
+    g.strokeStyle = '#24465a';
+    g.beginPath();
+    g.moveTo(ox - 215, oy);
+    g.lineTo(ox + 135, oy);
+    g.stroke();
+    for (let c = 0; c < table.columns - 1; c++) {
+      const skin = c / PROFILE.columnsPerSpan;
+      const a = [...sampleProfile(table, phase, skin, out)];
+      const b = [...sampleProfile(table, phase, skin + 1 / PROFILE.columnsPerSpan, out)];
+      const glow = Math.exp(-a[2] * 6);
+      g.strokeStyle =
+        skin < PROFILE.tip
+          ? `rgb(${40 + 180 * glow},${140 + 110 * glow},200)`
+          : `rgb(255,${120 + 130 * glow},80)`;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(ox + a[0] * s, oy - a[1] * s);
+      g.lineTo(ox + b[0] * s, oy - b[1] * s);
+      g.stroke();
+    }
+    for (let k = 0; k < PROFILE.landmarks; k++) {
+      const a = sampleProfile(table, phase, k, out);
+      g.fillStyle = k === PROFILE.tip ? '#fff' : '#9cf';
+      g.fillRect(ox + a[0] * s - 1.5, oy - a[1] * s - 1.5, 3, 3);
+    }
+    g.fillStyle = '#cde';
+    g.fillText(`${phase} ${names[phase] ?? ''}`, ox - 205, oy - 130);
+  });
+  window.__ready = true;
+</script>
