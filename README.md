@@ -75,3 +75,7 @@ puis remonte dès que possible.
   [arXiv 2103.05851](https://arxiv.org/abs/2103.05851).
 - Rendu de l'eau, pour l'inspiration : [web-ocean](https://github.com/noniv/web-ocean) et
   [GodotOceanWaves](https://github.com/sebbasim/GodotOceanWaves).
+
+## Licence
+
+Le code est sous licence [MIT](LICENSE).
