@@ -1,8 +1,8 @@
 # Houle
 
-[![La vague de Houle au coucher du soleil](public/apercu.jpg)](https://anatolesns.github.io/houle/)
+[![La vague de Houle au coucher du soleil](public/apercu.jpg)](https://anatolesns.github.io/SurfGame/)
 
-**[Jouer dans le navigateur](https://anatolesns.github.io/houle/)**, sans rien installer.
+**[Jouer dans le navigateur](https://anatolesns.github.io/SurfGame/)**, sans rien installer.
 
 Un jeu de surf en 3D dans le navigateur : une vague creuse sans fin, une île tropicale et quatre
 lumières, de l'aube à la nuit. Le décor, les surfeurs, la musique et les bruits de l'océan sont tous
